@@ -56,12 +56,13 @@ def read_post(path):
 def main():
     config = json.loads((ROOT / "site.json").read_text(encoding="utf-8"))
     for key in ("title", "description"):
-        if not isinstance(config.get(key), str) or not config[key].strip():
+        if not isinstance(config.get(key), str) or (key == "title" and not config[key].strip()):
             raise ValueError(f"site.json: {key} が必要です")
     site_url = (os.environ.get("SITE_URL") or config.get("url", "")).rstrip("/")
     if site_url and (urlparse(site_url).scheme not in ("https", "http") or not urlparse(site_url).netloc):
         raise ValueError("公開URLには https:// から始まるURLを指定してください")
     title_markup = "　<wbr>".join(f'<span class="title-part">{esc(part)}</span>' for part in config["title"].split("　"))
+    intro_markup = f'<p>{esc(config["description"])}</p>' if config["description"].strip() else ""
     posts = [p for f in sorted((ROOT / "posts").glob("*.md")) if (p := read_post(f))]
     posts.sort(key=lambda p: (p["date"], p["path"]), reverse=True)
 
@@ -100,7 +101,7 @@ def main():
     listing = "".join(f'<li>{metadata(p)}<h2><a href="./{p["path"]}">{esc(p["title"])}</a></h2><p>{esc(p["description"])}</p></li>' for p in posts)
     if not posts:
         listing = '<li><p>記事は準備中です。</p></li>'
-    page(config["title"], f'<section class="hero"><p class="eyebrow">NOTES &amp; JOURNAL</p><h1>{title_markup}</h1><p>{esc(config["description"])}</p></section><section aria-labelledby="recent"><div class="section-label"><h2 id="recent">記事一覧</h2><span>{len(posts)} 篇</span></div><ul class="post-list">{listing}</ul></section>')
+    page(config["title"], f'<section class="hero"><p class="eyebrow">NOTES &amp; JOURNAL</p><h1>{title_markup}</h1>{intro_markup}</section><section aria-labelledby="recent"><div class="section-label"><h2 id="recent">記事一覧</h2><span>{len(posts)} 篇</span></div><ul class="post-list">{listing}</ul></section>')
     for p in posts:
         toc = f'<details class="contents"><summary>この記事の目次</summary>{p["toc"]}</details>' if p["toc"] else ""
         page(p["title"], f'<article><header class="article-header"><a class="back" href="../index.html">記事一覧</a><h1>{esc(p["title"])}</h1>{metadata(p)}<p class="lede">{esc(p["description"])}</p></header>{toc}<div class="prose">{p["body"]}</div><div class="article-bottom"><a href="../index.html">記事一覧に戻る</a></div></article>', path=p["path"], description=p["description"], root="../", section="")
