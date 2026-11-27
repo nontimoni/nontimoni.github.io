@@ -1,8 +1,8 @@
-# あめが　ふりつづいている — GitHub Pages ブログ
+# あめがふりつづいている — GitHub Pages ブログ
 
 白地・一段組みの、日本語の文章を読むためのブログです。記事はMarkdownで保存し、GitHub ActionsでHTMLに変換してGitHub Pagesへ公開します。
 
-ブログ名は「あめが　ふりつづいている」です。紹介文・自己紹介・2本の記事は仮のものです。記事は画面上に「サンプル」と表示されます。個人の過去の会話や非公開資料は含めていません。
+ブログ名は「あめがふりつづいている」です。紹介文・自己紹介・2本の記事は仮のものです。記事は画面上に「サンプル」と表示されます。個人の過去の会話や非公開資料は含めていません。
 
 ## 入っているもの
 
@@ -120,8 +120,6 @@ python -m http.server 8000 --directory dist
 
 ## タイトルの書体
 
-タイトルは、ゲーム内メッセージを思わせる日本語ドット書体「DotGothic16」で表示します。ポケモンの公式フォントではありません。本文は通常の読みやすい書体です。フォント本体を同梱しているので、閲覧時にGoogle Fontsへの通信は不要です。
+タイトル・ヘッダー・フッターは本文と同じ、端末標準の読みやすいゴシック体で表示します。ブログ名の途中に空白は入れません。
 
-- 配布元：[Fontworks DotGothic16](https://github.com/fontworks-fonts/DotGothic16)
-- 取得元：[Google Fonts収録ファイル](https://github.com/google/fonts/tree/main/ofl/dotgothic16)
-- 同梱ライセンス：`assets/fonts/OFL.txt`（SIL Open Font License 1.1）
+以前使用したDotGothic16のファイルとSIL Open Font Licenseは `assets/fonts/` に残していますが、画面では使用・読み込みしていません。
