@@ -108,7 +108,8 @@ def main():
     page("このブログについて", f'<article class="prose">{about}</article>', path="about.html", section="about")
     # The error page has no relative navigation: it also works for missing nested URLs.
     home = esc(site_url + "/index.html") if site_url else ""
-    (OUT / "404.html").write_text(f'<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ページが見つかりません</title><body style="font:18px/1.8 sans-serif;max-width:40em;margin:10vh auto;padding:24px"><h1>ページが見つかりません</h1><p>URLを確認するか、前のページへ戻ってください。</p>{f"<a href=\"{home}\">記事一覧を開く</a>" if home else ""}</body></html>', encoding="utf-8")
+    error_css = esc(f"{site_url}/assets/style.css" if site_url else "./assets/style.css")
+    (OUT / "404.html").write_text(f'<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ページが見つかりません</title><link rel="stylesheet" href="{error_css}"><body style="font:18px/1.8 sans-serif;max-width:40em;margin:10vh auto;padding:24px"><h1>ページが見つかりません</h1><p>URLを確認するか、前のページへ戻ってください。</p>{f"<a href=\"{home}\">記事一覧を開く</a>" if home else ""}</body></html>', encoding="utf-8")
 
     if site_url:
         ns = "http://www.w3.org/2005/Atom"
